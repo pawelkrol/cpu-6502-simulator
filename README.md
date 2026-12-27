@@ -54,7 +54,11 @@ You may have to add the following automatic export to your `~/.bash_profile`:
 
 In order to publish an artifact to [Sonatype] type the following:
 
-    $ sbt publishSigned publishLocal
+    $ sbt
+    > publishLocal
+    > publishSigned
+    > sonaUpload
+    > sonaRelease
 
 EXAMPLES
 --------
