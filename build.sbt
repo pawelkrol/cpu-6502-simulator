@@ -59,6 +59,8 @@ ThisBuild / publishTo := {
     localStaging.value
 }
 
+ThisBuild / versionScheme := Some("early-semver")
+
 enablePlugins(SbtProguard)
 
 Proguard / proguardFilteredInputs ++= ProguardOptions.noFilter((Compile / packageBin).value)
