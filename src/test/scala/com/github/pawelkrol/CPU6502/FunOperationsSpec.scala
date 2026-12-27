@@ -1,16 +1,18 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 trait FunOperationsSpec extends FunSpec {
 
-  private var memory: Memory = _
-  private var register: Register = _
-  protected var core: Core = _
+  private var memory: Memory = uninitialized
+  private var register: Register = uninitialized
+  protected var core: Core = uninitialized
 
-  var opCode: OpCode = _
+  var opCode: OpCode = uninitialized
 
-  protected var zp: ByteVal = _
+  protected var zp: ByteVal = uninitialized
 
-  protected var cycleCount: Map[OpCode, Int] = _
+  protected var cycleCount: Map[OpCode, Int] = uninitialized
 
   def assignOpArg(values: ByteVal*) = opCode match {
     case op: OpCode_IMM => memory.write(0xc001, values(0))
@@ -133,11 +135,11 @@ trait FunOperationsSpec extends FunSpec {
 
   def memoryWrite(address: Short, value: ByteVal): Unit = { memory.write(address, value) }
 
-  protected def setupAbsOpArg(address: Short, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ value): _*) }
+  protected def setupAbsOpArg(address: Short, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ value)*) }
 
-  protected def setupAbsIndexedOpArg(address: Short, index: ByteVal, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ index :+ value): _*) }
+  protected def setupAbsIndexedOpArg(address: Short, index: ByteVal, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ index :+ value)*) }
 
-  protected def setupIndirectOpArg(zp: ByteVal, index: ByteVal, zpAddr: Short, value: ByteVal): Unit = { assignOpArg((zp +: index +: Util.addr2ByteVals(zpAddr) :+ value): _*) }
+  protected def setupIndirectOpArg(zp: ByteVal, index: ByteVal, zpAddr: Short, value: ByteVal): Unit = { assignOpArg((zp +: index +: Util.addr2ByteVals(zpAddr) :+ value)*) }
 
   protected def assertCycleCount(cycles: Int): Unit = {
     it("uses " + cycles + " CPU cycles") { expect2 { operation }.toUseCycles(cycles.toShort) }

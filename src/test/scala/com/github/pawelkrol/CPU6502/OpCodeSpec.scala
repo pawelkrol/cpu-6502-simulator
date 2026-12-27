@@ -1,10 +1,12 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 class OpCodeSpec extends FunSpec {
 
-  private var core: Core = _
+  private var core: Core = uninitialized
 
-  private var opCode: ByteVal = _
+  private var opCode: ByteVal = uninitialized
 
   before {
     core = Core()

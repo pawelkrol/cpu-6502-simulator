@@ -1,6 +1,8 @@
 package com.github.pawelkrol.CPU6502
 package Commodore
 
+import scala.compiletime.uninitialized
+
 /** ExtendedMemory
  *
  * @constructor Create a new extended Commodore 64C memory representation
@@ -10,7 +12,7 @@ class ExtendedMemory(
   plus60kBaseAddress: Short = 0xd100.toShort
 ) extends CommodoreMemory {
 
-  private var _EXTENDED_MEMORY: Array[ByteVal] = _
+  private var _EXTENDED_MEMORY: Array[ByteVal] = uninitialized
 
   private var plus60kEnabled: Boolean = false
 

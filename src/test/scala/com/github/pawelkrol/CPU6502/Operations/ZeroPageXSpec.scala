@@ -1,9 +1,11 @@
 package com.github.pawelkrol.CPU6502
 package Operations
 
+import scala.compiletime.uninitialized
+
 class ZeroPageXSpec extends FunOperationsSpec {
 
-  private var xr: ByteVal = _
+  private var xr: ByteVal = uninitialized
 
   describe("zeropage,x addressing mode") {
     testOpCode(OpCode_ORA_ZPX) {

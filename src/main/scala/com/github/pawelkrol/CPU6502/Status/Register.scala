@@ -1,9 +1,11 @@
 package com.github.pawelkrol.CPU6502
 package Status
 
+import scala.compiletime.uninitialized
+
 trait Register {
 
-  protected var _SR: ByteVal = _
+  protected var _SR: ByteVal = uninitialized
 
   /** Return the flag as a boolean value (true/false)
    *

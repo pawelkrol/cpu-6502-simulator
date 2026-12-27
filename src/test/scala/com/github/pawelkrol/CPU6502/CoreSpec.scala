@@ -1,10 +1,12 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 class CoreSpec extends FunSpec {
 
-  private var memory: Memory = _
-  private var register: Register = _
-  private var core: Core = _
+  private var memory: Memory = uninitialized
+  private var register: Register = uninitialized
+  private var core: Core = uninitialized
 
   private def assertSetPC(handler: Int): Unit = {
     context("$%04X = $00, $%04X = $C8".format(handler, handler + 1)) { memory.write(handler, 0x00).write(handler + 1, 0xc8) } {

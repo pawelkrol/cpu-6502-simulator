@@ -1,8 +1,10 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 class ByteValSpec extends FunSpec {
 
-  var byteVal: ByteVal = _
+  var byteVal: ByteVal = uninitialized
 
   describe("byte value addition") {
     describe("byte value $00") {

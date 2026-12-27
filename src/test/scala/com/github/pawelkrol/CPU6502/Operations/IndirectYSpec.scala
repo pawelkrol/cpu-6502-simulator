@@ -1,13 +1,15 @@
 package com.github.pawelkrol.CPU6502
 package Operations
 
+import scala.compiletime.uninitialized
+
 class IndirectYSpec extends FunOperationsSpec {
 
-  private var yr: ByteVal = _
+  private var yr: ByteVal = uninitialized
 
-  private var zpAddr: Seq[ByteVal] = _
+  private var zpAddr: Seq[ByteVal] = uninitialized
 
-  private def setupOpArg(zp: ByteVal, yr: ByteVal, zpAddr: Seq[ByteVal], value: ByteVal): Unit = { assignOpArg((zp +: yr +: zpAddr :+ value): _*) }
+  private def setupOpArg(zp: ByteVal, yr: ByteVal, zpAddr: Seq[ByteVal], value: ByteVal): Unit = { assignOpArg((zp +: yr +: zpAddr :+ value)*) }
 
   describe("(indirect),y addressing mode") {
     testOpCode(OpCode_ORA_INDY) {

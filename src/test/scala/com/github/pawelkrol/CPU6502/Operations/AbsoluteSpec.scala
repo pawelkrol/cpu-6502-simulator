@@ -1,11 +1,13 @@
 package com.github.pawelkrol.CPU6502
 package Operations
 
+import scala.compiletime.uninitialized
+
 class AbsoluteSpec extends FunOperationsSpec {
 
-  private var addr: Short = _
+  private var addr: Short = uninitialized
 
-  private def setupOpArg(address: Short, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ value): _*) }
+  private def setupOpArg(address: Short, value: ByteVal): Unit = { assignOpArg((Util.addr2ByteVals(address) :+ value)*) }
 
   describe("absolute addressing mode") {
     testOpCode(OpCode_ORA_ABS) {

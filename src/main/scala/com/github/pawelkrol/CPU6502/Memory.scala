@@ -1,12 +1,14 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 /** Memory
  *
  * @constructor Create a new memory representation
  */
 trait Memory {
 
-  protected var _MEMORY: Array[ByteVal] = _
+  protected var _MEMORY: Array[ByteVal] = uninitialized
 
   init
 

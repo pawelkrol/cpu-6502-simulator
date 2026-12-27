@@ -1,18 +1,17 @@
 package com.github.pawelkrol.CPU6502
 
-import io.Codec.ISO8859
-import io.Source.fromFile
 import java.io.File
+import java.nio.file.Files.readAllBytes
 
 object Runner {
 
   private def loadFile(file: File, core: Core): Unit = {
-    val source = fromFile(file)(ISO8859).toArray
+    val bytes: Array[Byte] = readAllBytes(file.toPath)
 
-    val loadBytes = source.take(2).map(_.toInt).map(ByteVal(_))
-    val loadAddr = Util.byteVals2Addr(loadBytes.toSeq)
+    val loadBytes: Array[ByteVal] = bytes.take(2).map(b => ByteVal(b & 0xff))
+    val loadAddr: Short = Util.byteVals2Addr(loadBytes.toSeq)
 
-    val data = source.drop(2).map(ByteVal(_)).toSeq
+    val data: Seq[ByteVal] = bytes.drop(2).map(b => ByteVal(b & 0xff)).toSeq
     core.memory.write(loadAddr, data)
 
     Application.logInfo("Loaded '%s' at $%04X-$%04X".format(file.getCanonicalPath, loadAddr, (loadAddr + data.size - 1) & 0xffff))

@@ -4,12 +4,13 @@ import org.scalatest.funspec.AnyFunSpec
 import org.scalatest.Tag
 
 import scala.collection.mutable.Stack
+import scala.compiletime.uninitialized
 
 trait FunSpec extends AnyFunSpec {
 
-  private var beforeEach: () => Any = _
+  private var beforeEach: () => Any = uninitialized
 
-  private var expression: () => Any = _
+  private var expression: () => Any = uninitialized
 
   private var testCount: Int = 0
 
@@ -110,10 +111,10 @@ trait FunSpec extends AnyFunSpec {
 
   protected def xit(testTags: Tag*)(testFun: => Any): Unit = {
     testCount += 1
-    xit("no message (test #" + testCount + ")", testTags: _*)(testFun)
+    xit("no message (test #" + testCount + ")", testTags*)(testFun)
   }
 
-  private var _subject: () => Unit = _
+  private var _subject: () => Unit = uninitialized
 
   def subject(operation: => Unit ): Unit = { _subject = () => operation }
 

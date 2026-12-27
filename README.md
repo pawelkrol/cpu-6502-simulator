@@ -23,7 +23,7 @@ Dependency management is normally handled automatically by your build tool.
 VERSION
 -------
 
-Version 1.0.1-SNAPSHOT (2022-08-27)
+Version 1.0.1-SNAPSHOT (2026-12-27)
 
 INSTALLATION
 ------------
@@ -38,7 +38,13 @@ In order to build and run an executable application JAR type the following:
 
     $ git clone git://github.com/pawelkrol/cpu-6502-simulator.git
     $ cd cpu-6502-simulator/
-    $ sbt clean update compile test package proguard:proguard
+    $ sbt
+    > clean
+    > update
+    > compile
+    > test
+    > package
+    > Proguard / proguard
 
     $ java -Dfile.encoding=UTF8 -jar target/proguard/cpu-6502-simulator-1.0.1-SNAPSHOT.jar --help
 
@@ -143,7 +149,7 @@ Simulate running a program using +60k RAM memory expansion:
 COPYRIGHT AND LICENCE
 ---------------------
 
-Copyright (C) 2016-2022 by Pawel Krol.
+Copyright (C) 2016-2026 by Pawel Krol.
 
 This library is free open source software; you can redistribute it and/or modify it under [the same terms] as Scala itself, either Scala version 3.1.3 or, at your option, any later version of Scala you may have available.
 

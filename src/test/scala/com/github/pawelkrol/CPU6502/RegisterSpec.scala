@@ -1,10 +1,12 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 import Status._
 
 class RegisterSpec extends FunSpec {
 
-  private var register: Register = _
+  private var register: Register = uninitialized
 
   describe("getStatusFlag") {
     context("SR = $00") { register = Register(SR = 0x00) } {
@@ -44,7 +46,7 @@ class RegisterSpec extends FunSpec {
     }
   }
 
-  private var value: Short = _
+  private var value: Short = uninitialized
 
   private def testTestStatusFlag(flags: Tuple2[Flag, Boolean]*): Unit = {
     flags.foreach({ case (flag, expectation) =>

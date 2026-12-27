@@ -1,9 +1,11 @@
 package com.github.pawelkrol.CPU6502
 package Commodore
 
+import scala.compiletime.uninitialized
+
 class ExtendedMemorySpec extends FunSpec {
 
-  private var memory: ExtendedMemory = _
+  private var memory: ExtendedMemory = uninitialized
 
   before {
     memory = ExtendedMemory()

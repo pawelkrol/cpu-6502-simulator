@@ -1,11 +1,13 @@
 package com.github.pawelkrol.CPU6502
 package Operations
 
+import scala.compiletime.uninitialized
+
 class JumpSpec extends FunOperationsSpec {
 
-  private var addr: Short = _
+  private var addr: Short = uninitialized
 
-  private def setupIndOpArg(address: Short, target: Short): Unit = { assignOpArg((Util.addr2ByteVals(address) ++ Util.addr2ByteVals(target)): _*) }
+  private def setupIndOpArg(address: Short, target: Short): Unit = { assignOpArg((Util.addr2ByteVals(address) ++ Util.addr2ByteVals(target))*) }
 
   private def assertSetPC(sym: String): Unit = {
     context(sym + " $C800") { addr = 0xc800.toShort } {

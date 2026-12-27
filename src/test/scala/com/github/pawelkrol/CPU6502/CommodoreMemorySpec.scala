@@ -1,8 +1,10 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 class CommodoreMemorySpec extends FunSpec {
 
-  private var memory: CommodoreMemory = _
+  private var memory: CommodoreMemory = uninitialized
 
   before {
     memory = CommodoreMemory()

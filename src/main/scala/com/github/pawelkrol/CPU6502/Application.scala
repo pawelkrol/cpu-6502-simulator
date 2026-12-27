@@ -9,9 +9,9 @@ object Application extends Logging {
 
   private val core = Core()
 
-  private val parser = new OptionParser[Arguments]("cpu-6502-simulator") {
+  private val parser: OptionParser[Arguments] = new OptionParser[Arguments]("cpu-6502-simulator") {
     head("cpu-6502-simulator", appVersion)
-    help("help") text("prints out this usage text")
+    help("help").text("prints out this usage text")
     opt[Unit]("verbose")
       .optional()
       .action((_, option: Arguments) => option.copy(verbose = true))
@@ -32,7 +32,7 @@ object Application extends Logging {
   }
 
   def main(args: Array[String]) = {
-    println("\nCPU 6502 Simulator %s (2022-08-27)\nCopyright (C) 2016-2022 Pawel Krol (DJ Gruby/Protovision/TRiAD)\n".format(appVersion))
+    println("\nCPU 6502 Simulator %s (2026-12-27)\nCopyright (C) 2016-2026 Pawel Krol (DJ Gruby/Protovision/TRiAD)\n".format(appVersion))
 
     parser.parse(args, Arguments()) match {
       case Some(arguments) => {

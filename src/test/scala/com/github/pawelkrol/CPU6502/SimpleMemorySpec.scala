@@ -1,8 +1,10 @@
 package com.github.pawelkrol.CPU6502
 
+import scala.compiletime.uninitialized
+
 class SimpleMemorySpec extends FunSpec {
 
-  private var memory: SimpleMemory = _
+  private var memory: SimpleMemory = uninitialized
 
   before {
     memory = SimpleMemory()

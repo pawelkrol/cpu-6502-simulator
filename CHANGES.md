@@ -3,10 +3,18 @@ CHANGES
 
 Revision history for `cpu-6502-simulator`, a complete MOS 6502 CPU simulator entirely written in [Scala](http://www.scala-lang.org/).
 
-1.0.1-SNAPSHOT (2022-08-27)
+1.0.1-SNAPSHOT (2026-12-27)
 ---------------------------
 
-* TODO
+* `Scala` version upgraded to 3.10.1
+* `Scalactic` version upgraded to 3.2.20
+* `ScalaTest` version upgraded to 3.2.20
+* `logback-classic` version upgraded to 1.6.10
+* `sbt` version upgraded to 1.13.2
+* `sbt-pgp` version upgraded to 2.4.0
+* `sbt-proguard` version upgraded to 0.6.0
+* `scopt` version upgraded to 4.2.0
+* `Proguard` version upgraded to 7.10.0
 
 1.0.0 (2022-08-27)
 ------------------

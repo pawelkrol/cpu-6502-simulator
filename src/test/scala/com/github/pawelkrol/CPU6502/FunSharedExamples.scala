@@ -1,6 +1,8 @@
 package com.github.pawelkrol.CPU6502
 package Operations
 
+import scala.compiletime.uninitialized
+
 trait FunSharedExamples extends FunOperationsSpec {
 
   protected def setupSharedExamples: Unit
@@ -9,15 +11,15 @@ trait FunSharedExamples extends FunOperationsSpec {
 
   protected def executeSharedExamples(target: String, initTestCase: (Int) => Unit): Unit
 
-  protected var xr: ByteVal = _
+  protected var xr: ByteVal = uninitialized
 
-  protected var yr: ByteVal = _
+  protected var yr: ByteVal = uninitialized
 
-  protected var zpAddr: Short = _
+  protected var zpAddr: Short = uninitialized
 
-  protected var addr: Short = _
+  protected var addr: Short = uninitialized
 
-  protected var includeSharedExamples: () => Unit = _
+  protected var includeSharedExamples: () => Unit = uninitialized
 
   protected def sharedExampleArguments(opCode: OpCode): () => List[Any]
 
